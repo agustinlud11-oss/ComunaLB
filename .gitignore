@@ -1,0 +1,9 @@
+
+.vs/
+bin/
+obj/
+
+# Configuraciones privadas
+**/appsettings.json
+**/appsettings.Development.json
+**/appsettings.Production.json
