@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="AppComuna.Pages.ServiciosPage"
+    Title="Servicios">
+
+    <StackLayout Padding="20">
+        <Label Text="Servicios disponibles" 
+               FontSize="24"
+               HorizontalOptions="Center" />
+        <!-- Aqu� puedes agregar m�s controles para mostrar los servicios -->
+    </StackLayout>
+</ContentPage>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppComuna.Pages.LoginPage"
+             Title="Iniciar sesión">
+    <ContentPage.Content>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Acceder" FontSize="24" HorizontalOptions="Center" />
+            <Entry x:Name="EmailEntry" Placeholder="Email" Keyboard="Email" />
+            <Entry x:Name="PasswordEntry" Placeholder="Contraseña" IsPassword="True" />
+            <Button Text="Iniciar sesión" Clicked="OnLoginClicked" />
+            <HorizontalStackLayout HorizontalOptions="Center">
+                <Label Text="¿No tienes cuenta?" VerticalOptions="Center" />
+                <Button Text="Registrar" Clicked="Button_Clicked" />
+            </HorizontalStackLayout>
+            <ActivityIndicator x:Name="Loading" IsVisible="False" IsRunning="False" />
+        </VerticalStackLayout>
+    </ContentPage.Content>
+</ContentPage>
