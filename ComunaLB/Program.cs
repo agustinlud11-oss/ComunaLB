@@ -1,47 +1,59 @@
+
 using ComunaLB.Context;
 using Microsoft.EntityFrameworkCore;
-using System.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
-var configuration = new ConfigurationBuilder()
-    .SetBasePath(Directory.GetCurrentDirectory())
-    .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
-    .AddEnvironmentVariables()
-    .Build();
 
-string cadenaConexion = configuration.GetConnectionString("mysqlRemote");
-// Add services to the container.
-builder.Services.AddDbContext<LaBravaDbContext>(
-    options => options.UseMySql(cadenaConexion,
-                                ServerVersion.AutoDetect(cadenaConexion)));
-builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("allowSpacificOrigins",
-        builder => builder
-            .WithOrigins(
-                    "https://localhost:8000")
-            .AllowAnyHeader()
-            .AllowAnyMethod());
-});
-var app = builder.Build();
+var cadenaConexion = builder.Configuration.GetConnectionString("mysqlRemote");
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+if (string.IsNullOrEmpty(cadenaConexion))
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    throw new InvalidOperationException(
+        "No se encontró la cadena de conexión mysqlRemote.");
 }
 
-app.UseCors("AllowSpecificOrigins");
+builder.Services.AddDbContext<LaBravaDbContext>(
+    options => options.UseMySql(
+        cadenaConexion,
+        ServerVersion.AutoDetect(cadenaConexion)
+    )
+);
+
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Frontend", policy =>
+        policy
+            .WithOrigins(
+                "http://localhost:5173",
+                "http://localhost:8000"
+            )
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+    );
+});
+
+var app = builder.Build();
+
+// Swagger habilitado temporalmente también en producción.
+app.UseSwagger();
+app.UseSwaggerUI();
+
+app.MapGet("/", () => Results.Ok(new
+{
+    mensaje = "API de ComunaLB funcionando correctamente",
+    estado = "Online"
+}));
+
+app.UseCors("Frontend");
 
 app.UseHttpsRedirection();
-
 app.UseAuthorization();
 
 app.MapControllers();
 
 app.Run();
+
