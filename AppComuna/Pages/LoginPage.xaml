@@ -6,6 +6,7 @@
     <ContentPage.Content>
         <VerticalStackLayout Padding="20" Spacing="12">
             <Label Text="Acceder" FontSize="24" HorizontalOptions="Center" />
+            <Label x:Name="MessageLabel" TextColor="Red" IsVisible="False" />
             <Entry x:Name="EmailEntry" Placeholder="Email" Keyboard="Email" />
             <Entry x:Name="PasswordEntry" Placeholder="Contraseña" IsPassword="True" />
             <Button Text="Iniciar sesión" Clicked="OnLoginClicked" />

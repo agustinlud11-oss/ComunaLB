@@ -1,10 +1,48 @@
 using System;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
 namespace AppComuna.ViewModels
 {
     public class NoticiaViewModel : INotifyPropertyChanged
+    {
+        public ObservableCollection<Noticia> Noticias { get; set; } = new ObservableCollection<Noticia>();
+
+        public NoticiaViewModel()
+        {
+            // Inicializar con datos de ejemplo
+            CargarNoticiasEjemplo();
+        }
+
+        private void CargarNoticiasEjemplo()
+        {
+            // Datos de ejemplo
+            Noticias.Add(new Noticia
+            {
+                NoticiaID = 1,
+                Titulo = "Noticia de ejemplo 1",
+                Contenido = "Contenido de la primera noticia.",
+                FechaPublicacion = DateTime.Now.AddDays(-1)
+            });
+
+            Noticias.Add(new Noticia
+            {
+                NoticiaID = 2,
+                Titulo = "Noticia de ejemplo 2",
+                Contenido = "Contenido de la segunda noticia.",
+                FechaPublicacion = DateTime.Now.AddDays(-2)
+            });
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
+
+    public class Noticia : INotifyPropertyChanged
     {
         private int _noticiaID;
         private string _titulo;

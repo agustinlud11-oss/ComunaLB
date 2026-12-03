@@ -5,49 +5,51 @@ namespace AppComuna.Pages
 {
     public partial class LoginPage : ContentPage
     {
-        // Agrega esta línea para declarar MessageLabel si no está generado por XAML
-        private Label MessageLabel => this.FindByName<Label>("MessageLabel");
-
         public LoginPage()
         {
             InitializeComponent();
         }
 
-        // Nota: Reemplaza la validación por la llamada al servicio real de autenticación.
+        // Nota: Reemplaza la validaciï¿½n por la llamada al servicio real de autenticaciï¿½n.
         private async void OnLoginClicked(object sender, EventArgs e)
         {
-            var email = EmailEntry.Text?.Trim();
-            var password = PasswordEntry.Text;
-
-            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+            try
             {
-                MessageLabel.Text = "Email y contraseña son requeridos.";
+                var email = EmailEntry.Text?.Trim();
+                var password = PasswordEntry.Text;
+
+                if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+                {
+                    MessageLabel.Text = "Email y contraseï¿½a son requeridos.";
+                    MessageLabel.IsVisible = true;
+                    return;
+                }
+
+                // Simulaciï¿½n de login: aceptar cualquier credencial y crear un usuario de ejemplo.
+                // Cambia esto por tu lï¿½gica real (llamada a API / servicio).
+                var usuario = new Usuario
+                {
+                    UsuarioID = 2,
+                    Email = email,
+                    TipoUsuarioID = 2 // ejemplo: vecino
+                };
+
+                // Generar el menï¿½ en AppShell y navegar a la primera pï¿½gina
+                if (Shell.Current is AppShell appShell)
+                {
+                    appShell.GenerarMenu(usuario);
+                }
+
+                // Opcional: limpiar campos
+                EmailEntry.Text = string.Empty;
+                PasswordEntry.Text = string.Empty;
+                MessageLabel.IsVisible = false;
+            }
+            catch (Exception ex)
+            {
+                MessageLabel.Text = $"Error durante el login: {ex.Message}";
                 MessageLabel.IsVisible = true;
-                return;
             }
-
-            // Simulación de login: aceptar cualquier credencial y crear un usuario de ejemplo.
-            // Cambia esto por tu lógica real (llamada a API / servicio).
-            var usuario = new Usuario
-            {
-                UsuarioID = 2,
-                Email = email,
-                TipoUsuarioID = 2 // ejemplo: vecino
-            };
-
-            // Generar el menú en AppShell y navegar a la primera página
-            if (Shell.Current is AppShell appShell)
-            {
-                appShell.GenerarMenu(usuario);
-                // Esperar un frame antes de continuar navegación (opcional)
-                await Task.Delay(100);
-                // Establecer la primera pestaña como actual (GenerarMenu ya lo hace)
-            }
-
-            // Opcional: limpiar campos
-            EmailEntry.Text = string.Empty;
-            PasswordEntry.Text = string.Empty;
-            MessageLabel.IsVisible = false;
         }
 
         private void Button_Clicked(object sender, EventArgs e)

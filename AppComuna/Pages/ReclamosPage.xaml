@@ -5,6 +5,15 @@
              Title="Reclamos">
     <ContentPage.Content>
         <StackLayout Padding="12" Spacing="10">
+            <!-- Mensaje de Error -->
+            <Label x:Name="ErrorLabel"
+                   Text="{Binding ErrorMessage}"
+                   TextColor="Red"
+                   FontSize="12"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}"
+                   Padding="10" />
+
+            <!-- Búsqueda -->
             <HorizontalStackLayout>
                 <Entry x:Name="FilterEntry"
                        Placeholder="Buscar por título o ubicación"
@@ -14,7 +23,14 @@
 
             <Button Text="Nuevo Reclamo" Clicked="Button_Clicked_1" HorizontalOptions="Start" />
 
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                               IsVisible="{Binding IsBusy}" 
+                               HorizontalOptions="Center" />
+
+            <!-- Lista de Reclamos -->
             <CollectionView x:Name="ReclamosCollection"
+                            ItemsSource="{Binding Reclamos}"
                             SelectionMode="Single"
                             SelectionChanged="ReclamosCollection_SelectionChanged">
                 <CollectionView.ItemTemplate>
@@ -40,8 +56,6 @@
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
-
-            <ActivityIndicator x:Name="LoadingIndicator" IsVisible="False" IsRunning="False" HorizontalOptions="Center" />
         </StackLayout>
     </ContentPage.Content>
 </ContentPage>

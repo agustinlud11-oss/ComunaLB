@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:AppComuna.ViewModels"
+             x:Class="AppComuna.Pages.TiposUsuariosPage"
+             Title="Tipos de Usuario">
+
+    <ContentPage.Content>
+        <StackLayout Padding="12" Spacing="10">
+
+            <!-- Mensaje de error -->
+            <Label x:Name="ErrorLabel"
+                   Text="{Binding ErrorMessage}"
+                   TextColor="Red"
+                   FontSize="12"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}"
+                   Padding="10" />
+
+            <!-- Mensaje de éxito -->
+            <Label x:Name="SuccessLabel"
+                   Text="{Binding SuccessMessage}"
+                   TextColor="Green"
+                   FontSize="12"
+                   IsVisible="{Binding SuccessMessage, Converter={StaticResource StringToBoolConverter}}"
+                   Padding="10" />
+
+            <!-- Indicador de carga -->
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" />
+
+            <!-- Formulario de creación/edición -->
+            <Frame BorderColor="Gray" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding SelectedTipoUsuario, Converter={StaticResource BoolToLabelConverter}, ConverterParameter=Nuevo Tipo de Usuario}" FontAttributes="Bold" />
+                    <Entry x:Name="NombreRolEntry" Placeholder="Nombre del rol (Administrador, Vecino, Empleado)" Text="{Binding NombreRol}" />
+                    <Entry x:Name="DescripcionEntry" Placeholder="Descripción" Text="{Binding Descripcion}" />
+                    <HorizontalStackLayout Spacing="6">
+                        <Button Text="Guardar" Clicked="OnSaveClicked" />
+                        <Button Text="Cancelar" Clicked="OnCancelClicked" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Lista de tipos de usuario -->
+            <CollectionView x:Name="TiposUsuarioCollection"
+                            ItemsSource="{Binding TiposUsuario}"
+                            SelectionMode="Single"
+                            SelectionChanged="OnSelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="4" Padding="8" HasShadow="True" CornerRadius="6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackLayout Grid.Column="0">
+                                    <Label Text="{Binding NombreRol}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Descripcion}" FontSize="Small" TextColor="Gray" />
+                                </StackLayout>
+                                <HorizontalStackLayout Grid.Column="1" Spacing="6">
+                                    <Button Text="Editar" Clicked="OnEditClicked" CommandParameter="{Binding TipoUsuarioID}" />
+                                    <Button Text="Eliminar" BackgroundColor="Tomato" Clicked="OnDeleteClicked" CommandParameter="{Binding TipoUsuarioID}" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Cargar" Clicked="OnLoadClicked" HorizontalOptions="Center" />
+
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

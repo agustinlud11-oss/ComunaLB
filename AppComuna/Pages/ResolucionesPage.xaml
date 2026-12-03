@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:AppComuna.ViewModels"
+             x:Class="AppComuna.Pages.ResolucionesPage"
+             Title="Resoluciones">
+
+    <ContentPage.Content>
+        <StackLayout Padding="12" Spacing="10">
+
+            <!-- Mensaje de error -->
+            <Label x:Name="ErrorLabel"
+                   Text="{Binding ErrorMessage}"
+                   TextColor="Red"
+                   FontSize="12"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}"
+                   Padding="10" />
+
+            <!-- Mensaje de éxito -->
+            <Label x:Name="SuccessLabel"
+                   Text="{Binding SuccessMessage}"
+                   TextColor="Green"
+                   FontSize="12"
+                   IsVisible="{Binding SuccessMessage, Converter={StaticResource StringToBoolConverter}}"
+                   Padding="10" />
+
+            <!-- Indicador de carga -->
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" />
+
+            <!-- Formulario de creación/edición -->
+            <Frame BorderColor="Gray" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding SelectedResolucion, Converter={StaticResource BoolToLabelConverter}, ConverterParameter=Nueva Resolución}" FontAttributes="Bold" />
+                    <Entry x:Name="NumeroEntry" Placeholder="Número (RES-2024-001)" Text="{Binding Numero}" />
+                    <Entry x:Name="TituloEntry" Placeholder="Título" Text="{Binding Titulo}" />
+                    <Entry x:Name="DescripcionEntry" Placeholder="Descripción" Text="{Binding Descripcion}" />
+                    <Entry x:Name="DocumentoEntry" Placeholder="Documento PDF" Text="{Binding DocumentoPdf}" />
+                    <Entry x:Name="PublicadoPorEntry" Placeholder="Publicado por (ID usuario)" Keyboard="Numeric" Text="{Binding PublicadoPor}" />
+                    <DatePicker x:Name="FechaPicker" Date="{Binding Fecha}" />
+                    <HorizontalStackLayout Spacing="6">
+                        <Button Text="Guardar" Clicked="OnSaveClicked" />
+                        <Button Text="Cancelar" Clicked="OnCancelClicked" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Lista de resoluciones -->
+            <CollectionView x:Name="ResolucionesCollection"
+                            ItemsSource="{Binding Resoluciones}"
+                            SelectionMode="Single"
+                            SelectionChanged="OnSelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="4" Padding="8" HasShadow="True" CornerRadius="6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackLayout Grid.Column="0">
+                                    <Label Text="{Binding Numero}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Titulo}" FontSize="Small" TextColor="Gray" />
+                                    <Label Text="{Binding Fecha, StringFormat='{0:dd/MM/yyyy}'}" FontSize="Small" TextColor="Gray" />
+                                </StackLayout>
+                                <HorizontalStackLayout Grid.Column="1" Spacing="6">
+                                    <Button Text="Editar" Clicked="OnEditClicked" CommandParameter="{Binding ResolucionID}" />
+                                    <Button Text="Eliminar" BackgroundColor="Tomato" Clicked="OnDeleteClicked" CommandParameter="{Binding ResolucionID}" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Cargar" Clicked="OnLoadClicked" HorizontalOptions="Center" />
+
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:AppComuna.ViewModels"
+             x:Class="AppComuna.Pages.SolicitudesServiciosPage"
+             Title="Solicitudes de Servicio">
+
+    <ContentPage.Content>
+        <StackLayout Padding="12" Spacing="10">
+
+            <!-- Mensaje de error -->
+            <Label x:Name="ErrorLabel"
+                   Text="{Binding ErrorMessage}"
+                   TextColor="Red"
+                   FontSize="12"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}"
+                   Padding="10" />
+
+            <!-- Mensaje de éxito -->
+            <Label x:Name="SuccessLabel"
+                   Text="{Binding SuccessMessage}"
+                   TextColor="Green"
+                   FontSize="12"
+                   IsVisible="{Binding SuccessMessage, Converter={StaticResource StringToBoolConverter}}"
+                   Padding="10" />
+
+            <!-- Indicador de carga -->
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" />
+
+            <!-- Formulario de creación/edición -->
+            <Frame BorderColor="Gray" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding SelectedSolicitud, Converter={StaticResource BoolToLabelConverter}, ConverterParameter=Nueva Solicitud de Servicio}" FontAttributes="Bold" />
+                    <Entry x:Name="UsuarioIdEntry" Placeholder="ID Usuario" Keyboard="Numeric" Text="{Binding UsuarioId}" />
+                    <Entry x:Name="ServicioIdEntry" Placeholder="ID Servicio" Keyboard="Numeric" Text="{Binding ServicioId}" />
+                    <Entry x:Name="EstadoEntry" Placeholder="Estado (Pendiente, En proceso, Resuelto)" Text="{Binding Estado}" />
+                    <DatePicker x:Name="FechaSolicitudPicker" Date="{Binding FechaSolicitud}" />
+                    <HorizontalStackLayout Spacing="6">
+                        <Button Text="Guardar" Clicked="OnSaveClicked" />
+                        <Button Text="Cancelar" Clicked="OnCancelClicked" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Lista de solicitudes de servicio -->
+            <CollectionView x:Name="SolicitudesCollection"
+                            ItemsSource="{Binding Solicitudes}"
+                            SelectionMode="Single"
+                            SelectionChanged="OnSelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="4" Padding="8" HasShadow="True" CornerRadius="6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackLayout Grid.Column="0">
+                                    <Label Text="{Binding UsuarioID}" FontAttributes="Bold" />
+                                    <Label Text="{Binding ServicioID}" FontSize="Small" TextColor="Gray" />
+                                    <Label Text="{Binding Estado}" FontSize="Small" TextColor="Gray" />
+                                    <Label Text="{Binding FechaSolicitud, StringFormat='{0:dd/MM/yyyy}'}" FontSize="Small" TextColor="Gray" />
+                                </StackLayout>
+                                <HorizontalStackLayout Grid.Column="1" Spacing="6">
+                                    <Button Text="Editar" Clicked="OnEditClicked" CommandParameter="{Binding SolicitudID}" />
+                                    <Button Text="Eliminar" BackgroundColor="Tomato" Clicked="OnDeleteClicked" CommandParameter="{Binding SolicitudID}" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Cargar" Clicked="OnLoadClicked" HorizontalOptions="Center" />
+
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

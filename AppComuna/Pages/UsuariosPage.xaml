@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:AppComuna.ViewModels"
+             x:Class="AppComuna.Pages.UsuariosPage"
+             Title="Usuarios">
+
+    <ContentPage.Content>
+        <StackLayout Padding="12" Spacing="10">
+
+            <!-- Mensaje de error -->
+            <Label x:Name="ErrorLabel"
+                   Text="{Binding ErrorMessage}"
+                   TextColor="Red"
+                   FontSize="12"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}"
+                   Padding="10" />
+
+            <!-- Mensaje de éxito -->
+            <Label x:Name="SuccessLabel"
+                   Text="{Binding SuccessMessage}"
+                   TextColor="Green"
+                   FontSize="12"
+                   IsVisible="{Binding SuccessMessage, Converter={StaticResource StringToBoolConverter}}"
+                   Padding="10" />
+
+            <!-- Indicador de carga -->
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" />
+
+            <!-- Formulario de creación/edición -->
+            <Frame BorderColor="Gray" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding SelectedUsuario, Converter={StaticResource BoolToLabelConverter}, ConverterParameter=Nuevo Usuario}" FontAttributes="Bold" />
+                    <Entry x:Name="NombreEntry" Placeholder="Nombre" Text="{Binding Nombre}" />
+                    <Entry x:Name="ApellidoEntry" Placeholder="Apellido" Text="{Binding Apellido}" />
+                    <Entry x:Name="DniEntry" Placeholder="DNI" Keyboard="Numeric" Text="{Binding Dni}" />
+                    <Entry x:Name="EmailEntry" Placeholder="Email" Keyboard="Email" Text="{Binding Email}" />
+                    <Entry x:Name="TelefonoEntry" Placeholder="Teléfono" Keyboard="Telephone" Text="{Binding Telefono}" />
+                    <Entry x:Name="DireccionEntry" Placeholder="Dirección" Text="{Binding Direccion}" />
+                    <Entry x:Name="TipoUsuarioIdEntry" Placeholder="Tipo de Usuario (ID)" Keyboard="Numeric" Text="{Binding TipoUsuarioId}" />
+                    <DatePicker x:Name="FechaRegistroPicker" Date="{Binding FechaRegistro}" />
+                    <HorizontalStackLayout Spacing="6">
+                        <Button Text="Guardar" Clicked="OnSaveClicked" />
+                        <Button Text="Cancelar" Clicked="OnCancelClicked" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Lista de usuarios -->
+            <CollectionView x:Name="UsuariosCollection"
+                            ItemsSource="{Binding Usuarios}"
+                            SelectionMode="Single"
+                            SelectionChanged="OnSelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="4" Padding="8" HasShadow="True" CornerRadius="6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackLayout Grid.Column="0">
+                                    <Label Text="{Binding Nombre}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Apellido}" FontSize="Small" TextColor="Gray" />
+                                    <Label Text="{Binding Email}" FontSize="Small" TextColor="Gray" />
+                                    <Label Text="{Binding TipoUsuarioID}" FontSize="Small" TextColor="Gray" />
+                                </StackLayout>
+                                <HorizontalStackLayout Grid.Column="1" Spacing="6">
+                                    <Button Text="Editar" Clicked="OnEditClicked" CommandParameter="{Binding UsuarioID}" />
+                                    <Button Text="Eliminar" BackgroundColor="Tomato" Clicked="OnDeleteClicked" CommandParameter="{Binding UsuarioID}" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Cargar" Clicked="OnLoadClicked" HorizontalOptions="Center" />
+
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,14 +1,86 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    x:Class="AppComuna.Pages.ServiciosPage"
-    Title="Servicios">
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:AppComuna.ViewModels"
+             xmlns:converters="clr-namespace:AppComuna.Converters"
+             x:Class="AppComuna.Pages.ServiciosPage"
+             Title="Servicios">
 
-    <StackLayout Padding="20">
-        <Label Text="Servicios disponibles" 
-               FontSize="24"
-               HorizontalOptions="Center" />
-        <!-- Aqu� puedes agregar m�s controles para mostrar los servicios -->
-    </StackLayout>
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:StringToBoolConverter x:Key="StringToBoolConverter" />
+            <converters:BoolToLabelConverter x:Key="BoolToLabelConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Content>
+        <StackLayout Padding="12" Spacing="10">
+
+            <!-- Mensaje de error -->
+            <Label x:Name="ErrorLabel"
+                   Text="{Binding ErrorMessage}"
+                   TextColor="Red"
+                   FontSize="12"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}"
+                   Padding="10" />
+
+            <!-- Mensaje de éxito -->
+            <Label x:Name="SuccessLabel"
+                   Text="{Binding SuccessMessage}"
+                   TextColor="Green"
+                   FontSize="12"
+                   IsVisible="{Binding SuccessMessage, Converter={StaticResource StringToBoolConverter}}"
+                   Padding="10" />
+
+            <!-- Indicador de carga -->
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" />
+
+            <!-- Formulario de creación/edición -->
+            <Frame BorderColor="Gray" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding SelectedServicio, Converter={StaticResource BoolToLabelConverter}, ConverterParameter=Servicio}" FontAttributes="Bold" />
+                    <Entry x:Name="NombreEntry" Placeholder="Nombre del servicio" Text="{Binding Nombre}" />
+                    <Entry x:Name="DescripcionEntry" Placeholder="Descripción" Text="{Binding Descripcion}" />
+                    <Entry x:Name="CostoEntry" Placeholder="Costo" Keyboard="Numeric" Text="{Binding Costo}" />
+                    <HorizontalStackLayout Spacing="6">
+                        <Button Text="Guardar" Clicked="OnSaveClicked" />
+                        <Button Text="Cancelar" Clicked="OnCancelClicked" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Lista de servicios -->
+            <CollectionView x:Name="ServiciosCollection"
+                            ItemsSource="{Binding Servicios}"
+                            SelectionMode="Single"
+                            SelectionChanged="OnSelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="4" Padding="8" HasShadow="True" CornerRadius="6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackLayout Grid.Column="0">
+                                    <Label Text="{Binding Nombre}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Descripcion}" FontSize="Small" TextColor="Gray" />
+                                    <Label Text="{Binding Costo, StringFormat='${0:F2}'}" FontSize="Small" TextColor="Gray" />
+                                </StackLayout>
+                                <HorizontalStackLayout Grid.Column="1" Spacing="6">
+                                    <Button Text="Editar" Clicked="OnEditClicked" CommandParameter="{Binding ServicioID}" />
+                                    <Button Text="Eliminar" BackgroundColor="Tomato" Clicked="OnDeleteClicked" CommandParameter="{Binding ServicioID}" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Cargar" Clicked="OnLoadClicked" HorizontalOptions="Center" />
+
+        </StackLayout>
+    </ContentPage.Content>
 </ContentPage>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:AppComuna.ViewModels"
+             x:Class="AppComuna.Pages.HomePage"
+             Title="Inicio">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+            <!-- Logo de la comuna -->
+            <Image Source="logo_comuna.jpeg"
+                   WidthRequest="150"
+                   HeightRequest="150"
+                   HorizontalOptions="Center" />
+
+            <!-- Nombre de la aplicación -->
+            <Label Text="Comuna de La Brava"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#512BD4" />
+
+            <!-- Mensaje de bienvenida -->
+            <Label Text="Bienvenido al portal de servicios de la comuna"
+                   FontSize="16"
+                   HorizontalOptions="Center"
+                   TextColor="Gray" />
+
+            <!-- Tarjeta de novedades recientes -->
+            <Frame BorderColor="#512BD4" CornerRadius="12" Padding="15">
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Novedades recientes"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Start" />
+
+                    <!-- Indicador de carga -->
+                    <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                       IsVisible="{Binding IsBusy}"
+                                       HorizontalOptions="Center" />
+
+                    <!-- Mensaje de error -->
+                    <Label Text="{Binding ErrorMessage}"
+                           TextColor="Red"
+                           FontSize="12"
+                           IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}"
+                           HorizontalOptions="Start" />
+
+                    <!-- Lista de novedades -->
+                    <CollectionView ItemsSource="{Binding Novedades}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame BorderColor="LightGray" CornerRadius="8" Padding="10" Margin="0,5">
+                                    <VerticalStackLayout Spacing="5">
+                                        <Label Text="{Binding Titulo}"
+                                               FontSize="16"
+                                               FontAttributes="Bold" />
+                                        <Label Text="{Binding Tipo}"
+                                               FontSize="12"
+                                               TextColor="#512BD4"
+                                               FontAttributes="Italic" />
+                                        <Label Text="{Binding DescripcionBreve}"
+                                               FontSize="14"
+                                               TextColor="Gray" />
+                                        <Label Text="{Binding Fecha, StringFormat='Fecha: {0:dd/MM/yyyy}'}"
+                                               FontSize="12"
+                                               TextColor="Gray" />
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <!-- Mensaje cuando no hay novedades -->
+                    <Label Text="Todavía no hay publicaciones recientes."
+                           FontSize="14"
+                           TextColor="Gray"
+                           HorizontalOptions="Center"
+                           IsVisible="{Binding NoHayNovedades}" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -10,4 +10,9 @@
     <ShellContent
         Title="Login"
         ContentTemplate="{DataTemplate local:LoginPage}" />
+    <!-- HomePage se registra como ruta para navegación posterior -->
+    <ShellContent
+        Title="Home"
+        Route="HomePage"
+        ContentTemplate="{DataTemplate local:HomePage}" />
 </Shell>

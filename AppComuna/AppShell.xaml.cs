@@ -1,5 +1,7 @@
 ﻿using System.Linq;
+using System.Linq;
 using LaBravaService.Models;
+using AppComuna.Pages;
 
 namespace AppComuna
 {
@@ -11,15 +13,16 @@ namespace AppComuna
             // Iniciamos con el Flyout deshabilitado; el Login habilitará el menú.
         }
 
-        public  void GenerarMenu(Usuario usuario)
+        public void GenerarMenu(Usuario usuario)
         {
             Items.Clear();
 
-            // Pantalla inicial (Noticias)
+            // Pantalla inicial (Home/Inicio)
             Items.Add(new ShellContent
             {
                 Title = "Inicio",
-                ContentTemplate = new DataTemplate(typeof(Pages.NoticiasPage))
+                Route = "HomePage",
+                ContentTemplate = new DataTemplate(() => MauiProgram.Services?.GetService<HomePage>())
             });
 
             // Menú común
@@ -27,19 +30,19 @@ namespace AppComuna
             {
                 Title = "Reclamos",
                 Icon = "reclamo.png",
-                Items = { new ShellContent { ContentTemplate = new DataTemplate(typeof(Pages.ReclamosPage)) } }
+                Items = { new ShellContent { Title = "Reclamos", ContentTemplate = new DataTemplate(() => MauiProgram.Services?.GetService<ReclamosPage>()) } }
             });
             Items.Add(new FlyoutItem
             {
                 Title = "Servicios",
                 Icon = "service.png",
-                Items = { new ShellContent { ContentTemplate = new DataTemplate(typeof(Pages.ServiciosPage)) } }
+                Items = { new ShellContent { Title = "Servicios", ContentTemplate = new DataTemplate(() => MauiProgram.Services?.GetService<ServiciosPage>()) } }
             });
             Items.Add(new FlyoutItem
             {
                 Title = "Ordenanzas",
                 Icon = "ordenanza.png",
-                Items = { new ShellContent { ContentTemplate = new DataTemplate(typeof(Pages.OrdenanzasPage)) } }
+                Items = { new ShellContent { Title = "Ordenanzas", ContentTemplate = new DataTemplate(() => MauiProgram.Services?.GetService<OrdenanzasPage>()) } }
             });
 
             // Si es empleado, agrega recibo de sueldo
@@ -49,7 +52,7 @@ namespace AppComuna
                 {
                     Title = "Recibo de Sueldo",
                     Icon = "recibo.png",
-                    Items = { new ShellContent { ContentTemplate = new DataTemplate(typeof(Pages.ResivoDeSueldoPage)) } }
+                    Items = { new ShellContent { Title = "Recibo de Sueldo", ContentTemplate = new DataTemplate(() => MauiProgram.Services?.GetService<ResivoDeSueldoPage>()) } }
                 });
             }
 

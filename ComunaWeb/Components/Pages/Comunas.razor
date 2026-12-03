@@ -1,0 +1,168 @@
+@page "/comunas"
+
+<PageTitle>Habitantes - La Brava</PageTitle>
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>Habitantes de La Brava</h1>
+            <p class="text-muted">Gestión de residentes y vecinos</p>
+        </div>
+        <div class="col-md-4 d-flex justify-content-end">
+            <button class="btn btn-primary" @onclick="ShowAddModal">
+                <span class="bi bi-plus-circle"></span> Nuevo Habitante
+            </button>
+        </div>
+    </div>
+
+    @if (habitantes == null)
+    {
+        <p><em>Cargando...</em></p>
+    }
+    else if (habitantes.Count == 0)
+    {
+        <div class="alert alert-info" role="alert">
+            No hay habitantes registrados. <a href="#" @onclick="ShowAddModal">Registrar uno nuevo</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>DNI</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                        <th>Dirección</th>
+                        <th>Tipo de Usuario</th>
+                        <th>Fecha Registro</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var habitante in habitantes)
+                    {
+                        <tr>
+                            <td>@habitante.UsuarioID</td>
+                            <td><strong>@habitante.Nombre</strong></td>
+                            <td>@habitante.Apellido</td>
+                            <td><code>@habitante.DNI</code></td>
+                            <td>
+                                <a href="mailto:@habitante.Email">@habitante.Email</a>
+                            </td>
+                            <td>@habitante.Telefono</td>
+                            <td>@habitante.Direccion</td>
+                            <td>
+                                <span class="badge bg-info">@habitante.TipoUsuarioID</span>
+                            </td>
+                            <td>@habitante.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                <button class="btn btn-sm btn-warning" @onclick="() => EditHabitante(habitante)" title="Editar">
+                                    <span class="bi bi-pencil"></span>
+                                </button>
+                                <button class="btn btn-sm btn-danger" @onclick="() => DeleteHabitante(habitante.UsuarioID)" title="Eliminar">
+                                    <span class="bi bi-trash"></span>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@code {
+    private List<HabitanteModel>? habitantes;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadHabitantes();
+    }
+
+    private async Task LoadHabitantes()
+    {
+        // Datos de ejemplo basados en la estructura de Usuario de la BD
+        habitantes = new List<HabitanteModel>
+        {
+            new HabitanteModel
+            {
+                UsuarioID = 1,
+                Nombre = "Juan",
+                Apellido = "Pérez",
+                DNI = "12345678",
+                Email = "juan.perez@email.com",
+                Telefono = "123456789",
+                Direccion = "Calle Falsa 123",
+                TipoUsuarioID = 1,
+                FechaRegistro = new DateTime(2024, 01, 01)
+            },
+            new HabitanteModel
+            {
+                UsuarioID = 2,
+                Nombre = "Ana",
+                Apellido = "García",
+                DNI = "87654321",
+                Email = "ana.garcia@email.com",
+                Telefono = "987654321",
+                Direccion = "Avenida Siempreviva 742",
+                TipoUsuarioID = 2,
+                FechaRegistro = new DateTime(2024, 01, 02)
+            },
+            new HabitanteModel
+            {
+                UsuarioID = 3,
+                Nombre = "Carlos",
+                Apellido = "López",
+                DNI = "11223344",
+                Email = "carlos.lopez@email.com",
+                Telefono = "111222333",
+                Direccion = "Calle Principal 456",
+                TipoUsuarioID = 2,
+                FechaRegistro = new DateTime(2024, 02, 15)
+            }
+        };
+
+        await Task.Delay(300); // Simular delay de red
+    }
+
+    private void ShowAddModal()
+    {
+        // TODO: Implementar lógica para mostrar modal de agregar habitante
+    }
+
+    private void EditHabitante(HabitanteModel habitante)
+    {
+        // TODO: Implementar lógica para editar habitante
+    }
+
+    private async Task DeleteHabitante(int id)
+    {
+        if (habitantes != null)
+        {
+            var habitante = habitantes.FirstOrDefault(h => h.UsuarioID == id);
+            if (habitante != null)
+            {
+                habitantes.Remove(habitante);
+                // TODO: Realizar llamada a API para eliminar de la BD
+            }
+        }
+    }
+
+    public class HabitanteModel
+    {
+        public int UsuarioID { get; set; }
+        public string Nombre { get; set; } = string.Empty;
+        public string Apellido { get; set; } = string.Empty;
+        public string DNI { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string Telefono { get; set; } = string.Empty;
+        public string Direccion { get; set; } = string.Empty;
+        public int TipoUsuarioID { get; set; }
+        public DateTime FechaRegistro { get; set; }
+    }
+}
